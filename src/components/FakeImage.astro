@@ -1,0 +1,131 @@
+---
+interface Props {
+  label: string;
+  tag: string;
+  hue?: "acid" | "mag" | "mix";
+  ratio?: string;
+}
+const { label, tag, hue = "mix", ratio = "4 / 3" } = Astro.props;
+const cls = `fakeimg fakeimg--${hue}`;
+---
+
+<div class={cls} style={`--ratio:${ratio}`} role="img" aria-label={`Proyecto ficticio: ${label}`}>
+  <div class="fakeimg__grid"></div>
+  <div class="fakeimg__ring"></div>
+  <div class="fakeimg__scan"></div>
+  <span class="fakeimg__tag">{tag}</span>
+  <span class="fakeimg__label">{label}</span>
+  <span class="fakeimg__no">NO_SIGNAL</span>
+</div>
+
+<style>
+  .fakeimg {
+    position: relative;
+    aspect-ratio: var(--ratio);
+    width: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(182, 255, 0, 0.18), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(255, 0, 200, 0.18), transparent 55%),
+      #050505;
+    border: 1px solid var(--chrome);
+  }
+  .fakeimg--acid {
+    background: radial-gradient(circle at 50% 120%, rgba(182, 255, 0, 0.35), transparent 60%), #070707;
+  }
+  .fakeimg--mag {
+    background: radial-gradient(circle at 50% -20%, rgba(255, 0, 200, 0.35), transparent 60%), #070707;
+  }
+  .fakeimg__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .fakeimg__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    border: 2px solid var(--acid);
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(255, 0, 200, 0.25), inset 0 0 22px rgba(182, 255, 0, 0.4);
+    animation: spin 9s linear infinite;
+  }
+  .fakeimg--acid .fakeimg__ring {
+    border-color: var(--acid);
+  }
+  .fakeimg--mag .fakeimg__ring {
+    border-color: var(--magenta);
+    box-shadow: 0 0 0 8px rgba(182, 255, 0, 0.25), inset 0 0 22px rgba(255, 0, 200, 0.4);
+  }
+  .fakeimg__scan {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    mix-blend-mode: screen;
+  }
+  .fakeimg__tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--pixel);
+    font-size: 1.1rem;
+    color: var(--void);
+    background: var(--acid);
+    padding: 1px 8px;
+    letter-spacing: 1px;
+  }
+  .fakeimg--mag .fakeimg__tag {
+    background: var(--magenta);
+    color: var(--paper);
+  }
+  .fakeimg__label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(0.9rem, 2.4vw, 1.4rem);
+    color: var(--paper);
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+  }
+  .fakeimg__no {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: var(--pixel);
+    font-size: 0.95rem;
+    color: var(--magenta);
+    opacity: 0.8;
+    animation: blink 1.4s steps(1) infinite;
+  }
+  @keyframes spin {
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.15;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fakeimg__ring {
+      animation: none;
+    }
+    .fakeimg__no {
+      animation: none;
+    }
+  }
+</style>

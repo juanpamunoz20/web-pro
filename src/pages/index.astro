@@ -1,0 +1,297 @@
+---
+import Base from "../layouts/Base.astro";
+import FakeImage from "../components/FakeImage.astro";
+import ProjectImage from "../components/ProjectImage.astro";
+---
+
+<Base title="HOME">
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <span class="sticker sticker--1 reveal">Y2K ✓</span>
+    <span class="sticker sticker--2 reveal reveal--delay-1">NEW!</span>
+    <span class="sticker sticker--3 reveal reveal--delay-2">★ 2001</span>
+    <div class="section hero__inner">
+      <p class="eyebrow reveal">SYS.BOOT // 2001—2026</p>
+      <h1 class="h-display hero__title reveal reveal--delay-1">
+        <span data-scramble>DESIGN FROM</span><br />
+        THE <span class="mag glitch glow-mag" data-text="VOID">VOID</span>
+      </h1>
+      <p class="lead reveal reveal--delay-2">
+        Somos <span class="accent">NEON::VOID</span>, una agencia de diseño gráfico
+        que construye identidades imposibles. Branding, motion y experiencias
+        digitales para marcas que se niegan a ser invisibles.
+      </p>
+      <div class="hero__cta reveal reveal--delay-3">
+        <a href="/work" class="btn" data-link data-magnetic>VER WORK ▸</a>
+        <a href="/contact" class="btn btn--mag" data-link data-magnetic>ENVIAR BRIEF ✦</a>
+      </div>
+      <div class="hero__stats reveal reveal--delay-3">
+        <div><strong class="accent">412</strong><span>PROYECTOS</span></div>
+        <div><strong class="mag">27</strong><span>PREMIOS</span></div>
+        <div><strong class="accent">∞</strong><span>IDEAS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section marquee-wrap">
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>BRANDING ✦ PUBLICIDAD ✦ DISEÑO IND. ✦ ESPACIOS ✦ RENDER 3D ✦ PRODUCCIÓN ✦ </span>
+        <span>BRANDING ✦ PUBLICIDAD ✦ DISEÑO IND. ✦ ESPACIOS ✦ RENDER 3D ✦ PRODUCCIÓN ✦ </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow reveal">// WHAT WE DO</p>
+    <h2 class="h-display reveal reveal--delay-1" style="font-size:clamp(1.8rem,5vw,3.4rem)">
+      <span data-scramble>CUATRO CANALES</span><br />DE <span class="accent">RUIDO</span> CREATIVO
+    </h2>
+    <div class="cards">
+      <a href="/branding" class="card reveal" data-link data-tilt>
+        <span class="card__n">01</span>
+        <h3>BRANDING</h3>
+        <p>Logos, identidad, packaging y sistemas de marca que gritan en silencio.</p>
+        <span class="card__go">VER ✦</span>
+      </a>
+      <a href="/espacios" class="card reveal reveal--delay-1" data-link data-tilt>
+        <span class="card__n">02</span>
+        <h3>ESPACIOS</h3>
+        <p>Stands, mobiliario urbano y retail que ocupan el lugar, no solo aparecen.</p>
+        <span class="card__go">VER ✦</span>
+      </a>
+      <a href="/industrial" class="card reveal reveal--delay-2" data-link data-tilt>
+        <span class="card__n">03</span>
+        <h3>DISEÑO IND.</h3>
+        <p>Producto, modelado 3D y render con acabados que se pueden fabricar.</p>
+        <span class="card__go">VER ✦</span>
+      </a>
+      <a href="/produccion" class="card reveal reveal--delay-3" data-link data-tilt>
+        <span class="card__n">04</span>
+        <h3>PRODUCCIÓN</h3>
+        <p>Editorial, posteres, social media e ilustración lista para imprimir.</p>
+        <span class="card__go">VER ✦</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow reveal">// SELECTED OUTPUT</p>
+    <div class="grid2">
+      <ProjectImage src="/IMG/07_Producto_Render/pagina_28.png" label="PACK 3D" tag="RENDER" hue="mix" ratio="16/10" />
+      <ProjectImage src="/IMG/04_Ilustracion/pagina_17.png" label="ACID BLOOM" tag="ILUST" hue="acid" ratio="16/10" />
+    </div>
+    <div class="hero__cta" style="margin-top:2rem">
+      <a href="/work" class="btn" data-link>VER TODO EL ARCHIVO ▸</a>
+    </div>
+  </section>
+
+  <section class="section cta-band">
+    <h2 class="h-display glow-mag reveal" style="font-size:clamp(1.8rem,6vw,4rem)">
+      <span data-scramble>¿TU MARCA SE NIEGA</span><br />A SER <span class="accent">INVISIBLE?</span>
+    </h2>
+    <div class="reveal reveal--delay-1" style="margin-top:1.6rem; display:flex; gap:1rem; flex-wrap:wrap">
+      <a href="/contact" class="btn btn--mag" data-link>ENVIAR BRIEF ✦</a>
+      <a href="/about" class="btn" data-link>CONOCE EL ESTUDIO ▸</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--chrome);
+  }
+  .sticker {
+    position: absolute;
+    z-index: 5;
+    font-family: var(--pixel);
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.8rem;
+    border: 2px solid var(--acid);
+    color: var(--void);
+    background: var(--acid);
+    transform: rotate(-8deg);
+    animation: floaty 4s ease-in-out infinite;
+  }
+  .sticker--1 { top: 14%; right: 8%; }
+  .sticker--2 {
+    top: 22%; left: 4%;
+    background: var(--magenta);
+    border-color: var(--magenta);
+    color: var(--paper);
+    transform: rotate(6deg);
+    animation-delay: 0.8s;
+  }
+  .sticker--3 {
+    bottom: 18%; right: 12%;
+    background: transparent;
+    color: var(--acid);
+    border-color: var(--magenta);
+    transform: rotate(-4deg);
+    animation-delay: 1.6s;
+  }
+  @keyframes floaty {
+    50% { transform: translateY(-12px) rotate(4deg); }
+  }
+  .sticker--2 { animation-name: floaty2; }
+  @keyframes floaty2 {
+    50% { transform: translateY(10px) rotate(-3deg); }
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 30%, rgba(182, 255, 0, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(255, 0, 200, 0.14), transparent 45%),
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0 2px,
+        transparent 2px 5px
+      );
+    z-index: 0;
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 8rem;
+  }
+  .hero__title {
+    font-size: clamp(3rem, 14vw, 11rem);
+    margin: 0.4rem 0 1.4rem;
+    text-shadow: 0 0 30px rgba(182, 255, 0, 0.25);
+  }
+  .hero__cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .hero__stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero__stats div {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero__stats strong {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+  .hero__stats span {
+    font-family: var(--pixel);
+    font-size: 1rem;
+    color: var(--chrome);
+    letter-spacing: 1px;
+  }
+
+  .marquee-wrap {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    overflow: hidden;
+  }
+  .marquee {
+    border-top: 1px solid var(--acid);
+    border-bottom: 1px solid var(--magenta);
+    padding: 0.7rem 0;
+    overflow: hidden;
+  }
+  .marquee__track {
+    display: flex;
+    white-space: nowrap;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--chrome);
+    animation: slide 22s linear infinite;
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .card {
+    border: 1px solid var(--chrome);
+    padding: 1.4rem 1.2rem;
+    background: #0d0d0d;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .card:hover {
+    border-color: var(--acid);
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 26px rgba(182, 255, 0, 0.4);
+  }
+  .card:hover .card__n {
+    color: var(--acid);
+    text-shadow: 0 0 12px rgba(182, 255, 0, 0.7);
+  }
+  .card__go {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-family: var(--pixel);
+    font-size: 1.2rem;
+    color: var(--magenta);
+  }
+  .card__n {
+    font-family: var(--pixel);
+    font-size: 1.6rem;
+    color: var(--magenta);
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0.4rem 0 0.6rem;
+    text-transform: uppercase;
+  }
+  .card p {
+    color: var(--chrome);
+    font-size: 0.92rem;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.6rem;
+  }
+
+  @media (max-width: 920px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .grid2 {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cta-band {
+    border-top: 1px solid var(--chrome);
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,297 @@
+---
+import ProjectImage from "./ProjectImage.astro";
+
+const { groups, base } = Astro.props;
+const cats = ["TODO", ...groups.map((g) => g.cat)];
+let counter = 0;
+---
+
+<section class="filter">
+  <div class="filter__bar" role="tablist" aria-label="Filtrar proyectos">
+    {
+      cats.map((c, i) => (
+        <button class="filter__btn" data-cat={c} role="tab" aria-selected={i === 0 ? "true" : "false"}>
+          {c}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    groups.map((g) => (
+      <div class="filter__group" data-group={g.cat}>
+        <div class="group__head">
+          <span class="group__n">{g.cat.slice(0, 2)}</span>
+          <h2 class="group__title" data-scramble>{g.cat}</h2>
+          <span class="group__count">{g.items.length} piezas · {g.hue.toUpperCase()}</span>
+        </div>
+        <div class="work">
+          {g.items.map((it) => {
+            counter++;
+            return (
+              <article class="work__item reveal" data-tilt style={`transition-delay:${(counter % 12) * 0.04}s`}>
+                <ProjectImage src={it.src} label={it.label} tag={g.cat} hue={g.hue} ratio="4/3" index={counter} />
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    ))
+  }
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visor de proyecto">
+  <button class="lightbox__close" id="lb-close" aria-label="Cerrar">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Anterior">◂</button>
+  <figure class="lightbox__fig">
+    <img id="lb-img" src="" alt="" />
+    <figcaption class="lightbox__cap">
+      <span id="lb-label" class="lightbox__label"></span>
+      <span id="lb-sub" class="lightbox__sub"></span>
+    </figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Siguiente">▸</button>
+</div>
+
+<style>
+  .filter__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 2rem 0 1rem;
+    position: sticky;
+    top: 64px;
+    z-index: 20;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 0.7rem 0;
+  }
+  .filter__btn {
+    font-family: var(--pixel);
+    font-size: 1.05rem;
+    color: var(--paper);
+    background: transparent;
+    border: 1px solid var(--chrome);
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter__btn[aria-selected="true"] {
+    background: var(--acid);
+    color: var(--void);
+    border-color: var(--acid);
+    box-shadow: 0 0 14px rgba(182, 255, 0, 0.5);
+  }
+  .filter__btn:hover {
+    border-color: var(--acid);
+    color: var(--acid);
+  }
+  .filter__group {
+    margin-top: 2.5rem;
+  }
+  .filter__group[hidden] {
+    display: none;
+  }
+  .group__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--chrome);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .group__n {
+    font-family: var(--pixel);
+    font-size: 1.6rem;
+    color: var(--magenta);
+  }
+  .group__title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    text-transform: uppercase;
+    flex: 1;
+  }
+  .group__count {
+    font-family: var(--pixel);
+    font-size: 1rem;
+    color: var(--chrome);
+    letter-spacing: 1px;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  @media (max-width: 1000px) {
+    .work { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .work { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 460px) {
+    .work { grid-template-columns: 1fr; }
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(5, 5, 5, 0.94);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 4vh 4vw;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .lightbox__fig {
+    margin: 0;
+    max-width: min(1100px, 92vw);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--acid);
+    box-shadow: 0 0 40px rgba(182, 255, 0, 0.3);
+  }
+  .lightbox__fig img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    display: block;
+    background: #050505;
+  }
+  .lightbox__cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--chrome);
+    background: #0a0a0a;
+  }
+  .lightbox__label {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--paper);
+    text-transform: uppercase;
+  }
+  .lightbox__sub {
+    font-family: var(--pixel);
+    font-size: 1rem;
+    color: var(--chrome);
+    letter-spacing: 1px;
+  }
+  .lightbox__close,
+  .lightbox__nav {
+    font-family: var(--pixel);
+    background: transparent;
+    border: 1px solid var(--chrome);
+    color: var(--acid);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .lightbox__close {
+    position: absolute;
+    top: 3vh;
+    right: 4vw;
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+  }
+  .lightbox__nav {
+    font-size: 2rem;
+    width: 52px;
+    height: 52px;
+    flex: none;
+  }
+  .lightbox__close:hover,
+  .lightbox__nav:hover {
+    background: var(--acid);
+    color: var(--void);
+    border-color: var(--acid);
+  }
+  @media (max-width: 600px) {
+    .lightbox__nav { width: 40px; height: 40px; font-size: 1.4rem; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector(".filter__bar");
+  const groups = Array.from(document.querySelectorAll(".filter__group"));
+  if (bar) {
+    bar.addEventListener("click", (e) => {
+      const target = e.target;
+      const btn = target && target.closest ? target.closest(".filter__btn") : null;
+      if (!btn) return;
+      const cat = btn.dataset.cat;
+      bar.querySelectorAll(".filter__btn").forEach((b) => {
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      groups.forEach((g) => {
+        const show = cat === "TODO" || g.dataset.group === cat;
+        g.hidden = !show;
+      });
+    });
+  }
+
+  // ---------- LIGHTBOX ----------
+  const figs = Array.from(document.querySelectorAll("[data-project]"));
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img") as HTMLImageElement | null;
+  const lbLabel = document.getElementById("lb-label");
+  const lbSub = document.getElementById("lb-sub");
+  const lbClose = document.getElementById("lb-close");
+  const lbPrev = document.getElementById("lb-prev");
+  const lbNext = document.getElementById("lb-next");
+  let current = -1;
+
+  const show = (i: number) => {
+    if (!figs.length || !lbImg || !lbLabel || !lbSub) return;
+    current = (i + figs.length) % figs.length;
+    const f = figs[current];
+    lbImg.src = f.dataset.src || "";
+    lbImg.alt = f.dataset.label || "";
+    lbLabel.textContent = f.dataset.label || "";
+    lbSub.textContent = `${f.dataset.tag} · ${f.dataset.client} · ${f.dataset.year}`;
+  };
+  const open = (i: number) => {
+    show(i);
+    lb?.classList.add("is-open");
+    lb?.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+  const close = () => {
+    lb?.classList.remove("is-open");
+    lb?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  figs.forEach((f, i) => {
+    f.addEventListener("click", () => open(i));
+    f.setAttribute("tabindex", "0");
+    f.setAttribute("role", "button");
+    f.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+    });
+  });
+  lbClose?.addEventListener("click", close);
+  lbPrev?.addEventListener("click", () => show(current - 1));
+  lbNext?.addEventListener("click", () => show(current + 1));
+  lb?.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lb?.classList.contains("is-open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+</script>

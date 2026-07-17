@@ -1,0 +1,148 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="BRIEF">
+  <section class="section">
+    <p class="eyebrow reveal">// TRANSMIT</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      ENVÍA TU <span class="mag glitch glow-mag" data-text="BRIEF">BRIEF</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Cuéntanos qué quieres romper y cómo. Respondemos en menos de 48h con una
+      primera dirección creativa.
+    </p>
+
+    <form class="form reveal reveal--delay-2" id="brief-form" novalidate>
+      <div class="form__grid">
+        <label class="field">
+          <span>NOMBRE / STUDIO</span>
+          <input type="text" name="name" required placeholder="ACME CORP" />
+        </label>
+        <label class="field">
+          <span>EMAIL</span>
+          <input type="email" name="email" required placeholder="hola@void.io" />
+        </label>
+      </div>
+      <label class="field">
+        <span>TIPO DE PROYECTO</span>
+        <select name="type" required>
+          <option value="">— selecciona —</option>
+          <option>Identidad visual</option>
+          <option>Motion & animación</option>
+          <option>Diseño digital</option>
+          <option>Dirección de arte</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>EL BRIEF</span>
+        <textarea name="msg" rows="5" required placeholder="Queremos una marca que..."></textarea>
+      </label>
+      <button type="submit" class="btn">TRANSMITIR ✦</button>
+      <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="contact reveal reveal--delay-3">
+      <div><span class="mag">WHATSAPP</span><br /><a href="https://wa.me/573203117413" class="contact__link">320 311 7413</a></div>
+      <div><span class="accent">EMAIL</span><br /><a href="mailto:juanpablomunozchavarria@gmail.com" class="contact__link">juanpablomunozchavarria@gmail.com</a></div>
+      <div><span class="mag">SOCIAL</span><br /><a href="https://instagram.com/jp_designer24" class="contact__link">@jp_designer24</a> · <a href="https://behance.net/juanpablomunoz97" class="contact__link">Behance</a></div>
+      <div><span class="accent">BASE</span><br />Medellín, Antioquia · Yarumal, Ant.</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .form {
+    margin-top: 2.4rem;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .form__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .field span {
+    font-family: var(--pixel);
+    font-size: 1.1rem;
+    color: var(--acid);
+    letter-spacing: 1px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    background: #0d0d0d;
+    border: 1px solid var(--chrome);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 1rem;
+    padding: 0.8rem;
+    transition: border-color 0.2s ease;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--magenta);
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .form__status {
+    font-family: var(--pixel);
+    font-size: 1.2rem;
+    color: var(--acid);
+    min-height: 1.4rem;
+  }
+  .contact {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    border-top: 1px solid var(--chrome);
+    padding-top: 1.6rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--chrome);
+  }
+  .contact span {
+    font-family: var(--pixel);
+    font-size: 1.2rem;
+  }
+  .contact__link {
+    color: var(--paper);
+    border-bottom: 1px solid var(--magenta);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .contact__link:hover {
+    color: var(--acid);
+    border-color: var(--acid);
+  }
+  @media (max-width: 600px) {
+    .form__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("brief-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status");
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      if (status) status.textContent = "// ERROR: completa los campos requeridos";
+      form.reportValidity();
+      return;
+    }
+    if (status) status.textContent = "// TRANSMISIÓN RECIBIDA. TE RESPONDEREMOS EN 48H.";
+    form.reset();
+  });
+</script>

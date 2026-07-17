@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import WorkFilter from "../components/WorkFilter.astro";
+import Cta from "../components/Cta.astro";
+
+const groups = [
+  {
+    cat: "BRANDING",
+    hue: "mix",
+    items: [
+      { src: "/IMG/01_Branding/pagina_5.png", label: "FIGURATIVE" },
+      { src: "/IMG/01_Branding/pagina_6.png", label: "ACID CITY" },
+      { src: "/IMG/01_Branding/pagina_7.png", label: "NULL LABEL" },
+      { src: "/IMG/01_Branding/pagina_8.png", label: "VOID ID" },
+    ],
+  },
+  {
+    cat: "LOGOFOLIO",
+    hue: "acid",
+    items: [
+      { src: "/IMG/02_Logofolio/pagina_9.png", label: "CHROME GODS" },
+      { src: "/IMG/02_Logofolio/pagina_10.png", label: "NEON MARKS" },
+    ],
+  },
+  {
+    cat: "POSTERS",
+    hue: "mag",
+    items: [
+      { src: "/IMG/03_Posters/pagina_11.png", label: "RAVE 2001" },
+      { src: "/IMG/03_Posters/pagina_12.png", label: "Y2K FEST" },
+      { src: "/IMG/03_Posters/pagina_13.png", label: "VOID TOUR" },
+    ],
+  },
+  {
+    cat: "ILUSTRACION",
+    hue: "mix",
+    items: [
+      { src: "/IMG/04_Ilustracion/pagina_14.png", label: "PIXEL PROPHET" },
+      { src: "/IMG/04_Ilustracion/pagina_15.png", label: "GLITCH BEAST" },
+      { src: "/IMG/04_Ilustracion/pagina_16.png", label: "CHROME GODS" },
+      { src: "/IMG/04_Ilustracion/pagina_17.png", label: "ACID BLOOM" },
+    ],
+  },
+  {
+    cat: "SOCIAL MEDIA",
+    hue: "acid",
+    items: [
+      { src: "/IMG/05_SocialMedia/pagina_18.png", label: "FEED KIT" },
+      { src: "/IMG/05_SocialMedia/pagina_19.png", label: "REEL COVER" },
+      { src: "/IMG/05_SocialMedia/pagina_20.png", label: "STORIES" },
+    ],
+  },
+  {
+    cat: "EDITORIAL",
+    hue: "mag",
+    items: [
+      { src: "/IMG/06_Editorial/pagina_21.png", label: "ZINE 01" },
+      { src: "/IMG/06_Editorial/pagina_22.png", label: "ZINE 02" },
+      { src: "/IMG/06_Editorial/pagina_23.png", label: "MAG SPREAD" },
+      { src: "/IMG/06_Editorial/pagina_24.png", label: "TYPE BOOK" },
+      { src: "/IMG/06_Editorial/pagina_25.png", label: "MANIFESTO" },
+      { src: "/IMG/06_Editorial/pagina_26.png", label: "COLLAGE" },
+      { src: "/IMG/06_Editorial/pagina_27.png", label: "PRINT RUN" },
+    ],
+  },
+  {
+    cat: "PRODUCTO / RENDER",
+    hue: "mix",
+    items: [
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "PACK 3D" },
+      { src: "/IMG/07_Producto_Render/pagina_29.png", label: "RENDER A" },
+      { src: "/IMG/07_Producto_Render/pagina_30.png", label: "RENDER B" },
+      { src: "/IMG/07_Producto_Render/pagina_31.png", label: "VOID BANK" },
+      { src: "/IMG/07_Producto_Render/pagina_32.png", label: "CHROME CAN" },
+      { src: "/IMG/07_Producto_Render/pagina_33.png", label: "HOLO PACK" },
+      { src: "/IMG/07_Producto_Render/pagina_34.png", label: "GLASS ID" },
+      { src: "/IMG/07_Producto_Render/pagina_35.png", label: "NEON TOY" },
+      { src: "/IMG/07_Producto_Render/pagina_36.png", label: "RENDER X" },
+      { src: "/IMG/07_Producto_Render/pagina_37.png", label: "FUTURE GOODS" },
+    ],
+  },
+];
+---
+
+<Base
+  title="PROYECTOS"
+  description="Archivo de proyectos NEON::VOID: branding, logofolio, posters, ilustración, social media, editorial y diseño de producto 3D."
+>
+  <section class="section">
+    <p class="eyebrow reveal">// ARCHIVE.db</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      TRABAJOS<br />DEL <span class="mag glitch glow-mag" data-text="ARCHIVO">ARCHIVO</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Un estudio, muchos mundos. Filtra por especialidad y encuentra el trabajo
+      que necesitas. 33 piezas reales listas para revisar.
+    </p>
+
+    <WorkFilter groups={groups} base="/work" />
+
+    <div class="work__cta reveal" style="margin-top:3rem">
+      <Cta href="/contact" label="ENCARGA EL TUYO" variant="mag" icon="✦" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .work__cta {
+    display: flex;
+    justify-content: center;
+  }
+</style>

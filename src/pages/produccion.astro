@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base title="PRODUCCIÓN">
+  <section class="section">
+    <p class="eyebrow reveal">// 04 — PRODUCCIÓN</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      PRO<span class="mag glitch glow-mag" data-text="DUCCIÓN">DUCCIÓN</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Piezas para impresión, social media, editorial, posteres e ilustración.
+      Todo lo que una marca necesita para existir en papel, pantalla y calle.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="EDITORIAL"
+    hue="mag"
+    items={[
+      { src: "/IMG/06_Editorial/pagina_21.png", label: "ZINE 01" },
+      { src: "/IMG/06_Editorial/pagina_22.png", label: "ZINE 02" },
+      { src: "/IMG/06_Editorial/pagina_23.png", label: "MAG SPREAD" },
+      { src: "/IMG/06_Editorial/pagina_24.png", label: "TYPE BOOK" },
+      { src: "/IMG/06_Editorial/pagina_25.png", label: "MANIFESTO" },
+      { src: "/IMG/06_Editorial/pagina_26.png", label: "COLLAGE" },
+      { src: "/IMG/06_Editorial/pagina_27.png", label: "PRINT RUN" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="POSTERS"
+    hue="mix"
+    items={[
+      { src: "/IMG/03_Posters/pagina_11.png", label: "RAVE 2001" },
+      { src: "/IMG/03_Posters/pagina_12.png", label: "Y2K FEST" },
+      { src: "/IMG/03_Posters/pagina_13.png", label: "VOID TOUR" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="SOCIAL MEDIA"
+    hue="acid"
+    items={[
+      { src: "/IMG/05_SocialMedia/pagina_18.png", label: "FEED KIT" },
+      { src: "/IMG/05_SocialMedia/pagina_19.png", label: "REEL COVER" },
+      { src: "/IMG/05_SocialMedia/pagina_20.png", label: "STORIES" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="ILUSTRACIÓN"
+    hue="mix"
+    items={[
+      { src: "/IMG/04_Ilustracion/pagina_14.png", label: "PIXEL PROPHET" },
+      { src: "/IMG/04_Ilustracion/pagina_15.png", label: "GLITCH BEAST" },
+      { src: "/IMG/04_Ilustracion/pagina_16.png", label: "CHROME GODS" },
+      { src: "/IMG/04_Ilustracion/pagina_17.png", label: "ACID BLOOM" },
+    ]}
+  />
+</Base>

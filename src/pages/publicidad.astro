@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base
+  title="PUBLICIDAD"
+  description="Publicidad y campañas para marcas: piezas para redes sociales, avisos publicitarios, concursos y activaciones. NEON::VOID."
+>
+  <section class="section">
+    <p class="eyebrow reveal">// SERVICIOS — PUBLICIDAD</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      PUBLI<span class="mag glitch glow-mag" data-text="CIDAD">CIDAD</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Campañas, piezas para redes sociales y avisos publicitarios que posicionan
+      tu marca. De la estrategia de medios a la pieza final lista para publicar.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="SOCIAL MEDIA"
+    hue="acid"
+    items={[
+      { src: "/IMG/05_SocialMedia/pagina_18.png", label: "HYGEA" },
+      { src: "/IMG/05_SocialMedia/pagina_19.png", label: "REEL COVER" },
+      { src: "/IMG/05_SocialMedia/pagina_20.png", label: "STORIES" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="CAMPAÑAS"
+    hue="mag"
+    items={[
+      { src: "/IMG/01_Branding/pagina_6.png", label: "METRO CUADRADO" },
+      { src: "/IMG/01_Branding/pagina_7.png", label: "CAFÉ YEMEY" },
+      { src: "/IMG/03_Posters/pagina_13.png", label: "VOID TOUR" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="AVISOS"
+    hue="mix"
+    items={[
+      { src: "/IMG/03_Posters/pagina_11.png", label: "RAVE 2001" },
+      { src: "/IMG/03_Posters/pagina_12.png", label: "Y2K FEST" },
+    ]}
+  />
+</Base>

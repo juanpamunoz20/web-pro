@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="SERVICES">
+  <section class="section">
+    <p class="eyebrow reveal">// CAPABILITIES</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      SERVICIOS QUE<br /><span class="mag glitch glow-mag" data-text="RECONFIGURAN">RECONFIGURAN</span> MARCAS
+    </h1>
+
+    <div class="svc">
+      <article class="svc__row reveal">
+        <div class="svc__idx">01</div>
+        <div class="svc__body">
+          <h2>IDENTIDAD VISUAL</h2>
+          <p>Sistemas de marca completos: logo, papelería, empaques y reglas
+            de ruptura. Branding corporativo, comercial y de producto que
+            transmite la esencia de cada cliente.</p>
+          <div class="svc__tags"><span>LOGO</span><span>BRAND SYS</span><span>PACKAGING</span><span>GUIDELINES</span></div>
+        </div>
+      </article>
+
+      <article class="svc__row reveal reveal--delay-1">
+        <div class="svc__idx">02</div>
+        <div class="svc__body">
+          <h2>MOTION & ANIMACIÓN</h2>
+          <p>Modelado 3D, render de producto y stands, fotomontaje y retoque.
+            De lo estático a lo digital que respira, con acabados metálicos y
+            ambientación.</p>
+          <div class="svc__tags"><span>BLENDER</span><span>RENDER 3D</span><span>RHINO</span><span>SOLIDWORKS</span></div>
+        </div>
+      </article>
+
+      <article class="svc__row reveal reveal--delay-2">
+        <div class="svc__idx">03</div>
+        <div class="svc__body">
+          <h2>DISEÑO DIGITAL</h2>
+          <p>Sitios, apps, diseño de interfaz y experiencias web con carácter
+            de arcade. Rápidos, accesibles y brutales.</p>
+          <div class="svc__tags"><span>WEB</span><span>UI/UX</span><span>FIGMA</span><span>ASTRO</span></div>
+        </div>
+      </article>
+
+      <article class="svc__row reveal reveal--delay-3">
+        <div class="svc__idx">04</div>
+        <div class="svc__body">
+          <h2>DIRECCIÓN DE ARTE</h2>
+          <p>Campañas, espacios y stands, ilustración y caos dirigido. Piezas
+            para impresión, social media y editorial que no encajan en lo común.</p>
+          <div class="svc__tags"><span>CAMPAIGN</span><span>STANDS</span><span>ILLO</span><span>SOCIAL</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="svc__cta reveal">
+      <a href="/contact" class="btn btn--mag" data-link>ARRANCAR UN PROYECTO ✦</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svc {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--chrome);
+  }
+  .svc__row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--chrome);
+    transition: background 0.3s ease, padding-left 0.3s ease;
+  }
+  .svc__row:hover {
+    background: #0d0d0d;
+    padding-left: 1rem;
+  }
+  .svc__idx {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 2.6rem;
+    color: var(--acid);
+    line-height: 1;
+  }
+  .svc__body h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .svc__body p {
+    color: var(--chrome);
+    max-width: 62ch;
+  }
+  .svc__tags {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .svc__tags span {
+    font-family: var(--pixel);
+    font-size: 1rem;
+    color: var(--magenta);
+    border: 1px solid var(--magenta);
+    padding: 1px 8px;
+    letter-spacing: 1px;
+  }
+  .svc__cta {
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 680px) {
+    .svc__row {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .svc__idx {
+      font-size: 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectImage from "../components/ProjectImage.astro";
+---
+
+<Base title="AGENCY">
+  <section class="section">
+    <p class="eyebrow reveal">// THE STUDIO</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)">
+      <span data-scramble>UNA AGENCIA</span><br />NACIDA EN EL <span class="mag glitch glow-mag" data-text="ERROR">ERROR</span>
+    </h1>
+    <div class="about">
+      <div class="about__text reveal">
+        <p class="lead">
+          NEON::VOID es un estudio de diseño gráfico e industrial con base en
+          <span class="mag">Medellín, Antioquia</span>. Fusionamos estética, innovación
+          y estrategia: desde identidades visuales y branding hasta diseño de
+          producto, modelado 3D y espacios interactivos.
+        </p>
+        <p class="lead" style="margin-top:1rem">
+          Nuestro portafolio abarca lo corporativo y comercial hasta lo artístico y
+          deportivo — siempre para transmitir la esencia de cada marca de forma
+          impactante y memorable. Excelmos en logotipos, empaques, presentaciones,
+          infografías, stands y piezas de impresión.
+        </p>
+        <p class="lead" style="margin-top:1rem">
+          Con enfoque multidisciplinario combinamos creatividad, tecnología y
+          funcionalidad para resolver problemas y generar conexiones emocionales.
+        </p>
+        <ul class="about__list">
+          <li><span class="accent">▸</span> Diseño sin red</li>
+          <li><span class="accent">▸</span> Proceso abierto y brutal</li>
+          <li><span class="accent">▸</span> Entregables que funcionan</li>
+        </ul>
+      </div>
+      <div class="about__media reveal reveal--delay-1">
+        <ProjectImage src="/IMG/04_Ilustracion/pagina_14.png" label="PIXEL PROPHET" tag="ILUST" hue="mix" ratio="4/3" />
+        <ProjectImage src="/IMG/06_Editorial/pagina_23.png" label="MAG SPREAD" tag="EDITORIAL" hue="mag" ratio="4/3" />
+        <ProjectImage src="/IMG/07_Producto_Render/pagina_31.png" label="VOID BANK" tag="RENDER" hue="acid" ratio="4/3" />
+      </div>
+    </div>
+
+    <div class="timeline">
+      <p class="eyebrow reveal" style="margin-top:3rem">// LOG DEL SISTEMA</p>
+      <div class="tl">
+        <div class="tl__row reveal"><span class="tl__y accent">19XX</span><span data-typed><strong>BOOT_SEQUENCE:</strong> el vacío se enciende. Un estudio de diseño nace en Medellín con una sola regla — nada ordinario.</span></div>
+        <div class="tl__row reveal reveal--delay-1"><span class="tl__y mag">2020</span><span data-typed><strong>LOAD branding.dll:</strong> primeras identidades corporativas y papelería de sistema. El estudio aprende a hablar en voz alta.</span></div>
+        <div class="tl__row reveal reveal--delay-2"><span class="tl__y accent">2024</span><span data-typed><strong>MOUNT espacios/:</strong> stands, retail y diseño industrial a escala real. Lo digital se vuelve físico y ocupa la calle.</span></div>
+        <div class="tl__row reveal reveal--delay-3"><span class="tl__y mag">2026</span><span data-typed><strong>RUN void.render:</strong> 412 proyectos desplegados desde el vacío. NEON::VOID opera 24/7, sin apagar la señal.</span></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <p class="eyebrow reveal" style="margin-top:3rem">// STACK DEL ESTUDIO</p>
+      <div class="chips reveal">
+        <span>Ai</span><span>Ps</span><span>Id</span><span>Premiere</span>
+        <span>SolidWorks</span><span>Rhino 3D</span><span>Blender</span><span>Figma</span>
+      </div>
+    </div>
+
+    <div class="identity">
+      <p class="eyebrow reveal" style="margin-top:3rem">// IDENTIDAD VISUAL</p>
+      <div class="identity__row reveal">
+        <img src="/IMG/identidad grafica.png" alt="Identidad gráfica NEON::VOID" class="identity__logo" />
+        <div class="identity__swatch">
+          <span style="background:#000000"></span><span style="background:#fcfcfc"></span><span style="background:#c7fa17"></span><span style="background:#ff00c8"></span>
+          <em>VOID · PAPER · ACID · MAGENTA</em>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    align-items: start;
+  }
+  .about__list {
+    list-style: none;
+    margin-top: 1.6rem;
+    font-family: var(--pixel);
+    font-size: 1.3rem;
+    color: var(--paper);
+  }
+  .about__list li {
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--chrome);
+  }
+   .about__media {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .timeline .tl {
+    margin-top: 1rem;
+  }
+  .tl__row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--chrome);
+    font-size: 1rem;
+  }
+  .tl__y {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+  .chips span {
+    font-family: var(--pixel);
+    font-size: 1.1rem;
+    color: var(--acid);
+    border: 1px solid var(--acid);
+    padding: 2px 10px;
+  }
+  .identity__row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    border: 1px solid var(--chrome);
+    padding: 1.4rem;
+    background: #050505;
+  }
+  .identity__logo {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+    background: transparent;
+  }
+  .identity__swatch {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--pixel);
+    font-size: 1.05rem;
+    color: var(--chrome);
+  }
+  .identity__swatch span {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--chrome);
+    display: inline-block;
+  }
+  .identity__swatch em {
+    font-style: normal;
+    letter-spacing: 1px;
+  }
+  @media (max-width: 800px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

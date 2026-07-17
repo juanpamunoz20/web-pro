@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <g opacity="0.5" stroke="#ff00c8" stroke-width="1">
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="470" x2="1200" y2="470"/>
+    <line x1="0" y1="530" x2="1200" y2="530"/>
+    <line x1="600" y1="420" x2="600" y2="630"/>
+  </g>
+  <text x="80" y="270" font-family="Orbitron, sans-serif" font-weight="900" font-size="120" fill="#b6ff00">NEON</text>
+  <text x="80" y="270" font-family="Orbitron, sans-serif" font-weight="900" font-size="120" fill="#ff00c8" opacity="0.8" transform="translate(6,4)">NEON</text>
+  <text x="80" y="390" font-family="Orbitron, sans-serif" font-weight="900" font-size="120" fill="#f5f5f5">::VOID</text>
+  <text x="80" y="470" font-family="monospace" font-size="34" fill="#8a8a8a">ESTUDIO DE DISEÑO GRÁFICO E INDUSTRIAL</text>
+  <text x="80" y="520" font-family="monospace" font-size="28" fill="#b6ff00">BRANDING · STANDS · 3D · EDITORIAL — MEDELLÍN</text>
+</svg>

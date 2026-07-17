@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base title="ESP. COMERCIALES">
+  <section class="section">
+    <p class="eyebrow reveal">// 02 — ESPACIOS COMERCIALES</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      ESPACIOS<br /><span class="mag glitch glow-mag" data-text="COMERCIALES">COMERCIALES</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Diseño de stands, mobiliario urbano y espacios comerciales. Modelado 3D,
+      ambientación y montaje para marcas que quieren ocupar el lugar, no solo
+      aparecer en él.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="STANDS"
+    hue="mix"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_30.png", label: "COMFAMA" },
+      { src: "/IMG/07_Producto_Render/pagina_32.png", label: "MANNTA" },
+      { src: "/IMG/07_Producto_Render/pagina_34.png", label: "DETOX" },
+      { src: "/IMG/07_Producto_Render/pagina_35.png", label: "LATIN LOVER" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="MOBILIARIO"
+    hue="acid"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_31.png", label: "CAP-U" },
+      { src: "/IMG/07_Producto_Render/pagina_36.png", label: "RENDER X" },
+      { src: "/IMG/07_Producto_Render/pagina_37.png", label: "FUTURE GOODS" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="RETAIL"
+    hue="mag"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "PACK 3D" },
+      { src: "/IMG/07_Producto_Render/pagina_29.png", label: "RENDER A" },
+    ]}
+  />
+</Base>

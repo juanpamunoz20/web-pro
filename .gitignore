@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+package-lock.json
+
+# agent skills (not part of the site)
+.agents/
+
+# promo video project (heavy, optional)
+video-promo/
+
+# misc
+skills-lock.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

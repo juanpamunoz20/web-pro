@@ -1,0 +1,77 @@
+---
+import ProjectImage from "./ProjectImage.astro";
+interface Props {
+  cat: string;
+  hue?: "acid" | "mag" | "mix";
+  ratio?: string;
+  items: { src: string; label: string }[];
+}
+const { cat, hue = "mix", ratio = "4/3", items } = Astro.props;
+---
+
+<section class="svc-section section">
+  <div class="group__head">
+    <span class="group__n">{cat.slice(0, 2)}</span>
+    <h2 class="group__title" data-scramble>{cat}</h2>
+    <span class="group__count">{items.length} piezas</span>
+  </div>
+  <div class="work">
+    {
+      items.map((it, i) => (
+        <article class="work__item reveal" data-tilt style={`transition-delay:${i * 0.05}s`}>
+          <ProjectImage src={it.src} label={it.label} tag={cat} hue={hue} ratio={ratio} />
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .group__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--chrome);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .group__n {
+    font-family: var(--pixel);
+    font-size: 1.6rem;
+    color: var(--magenta);
+  }
+  .group__title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    text-transform: uppercase;
+    flex: 1;
+  }
+  .group__count {
+    font-family: var(--pixel);
+    font-size: 1.1rem;
+    color: var(--chrome);
+  }
+  .work {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .work__item {
+    border: 1px solid var(--chrome);
+    padding: 0.5rem;
+    background: #0d0d0d;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .work__item:hover {
+    border-color: var(--magenta);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 24px rgba(255, 0, 200, 0.45);
+  }
+  @media (max-width: 900px) {
+    .work { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .work { grid-template-columns: 1fr; }
+  }
+</style>

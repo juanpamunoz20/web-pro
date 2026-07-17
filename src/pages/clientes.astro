@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="CLIENTES">
+  <section class="section">
+    <p class="eyebrow reveal">// 05 — CLIENTES</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      CLIENTES<br />& <span class="mag glitch glow-mag" data-text="REFERENCIAS">REFERENCIAS</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Marcas, instituciones y proyectos que han pasado por el estudio. Desde
+      retail y hotelería hasta espacios interactivos y editorial.
+    </p>
+
+    <div class="clients">
+      <h2 class="clients__h reveal">MARCAS & PROYECTOS</h2>
+      <div class="chips reveal reveal--delay-1">
+        <span>FIGURATIVE</span><span>METRO CUADRADO</span><span>CAFÉ YEMEY</span>
+        <span>COMFAMA</span><span>MANZANITA & CARAMELO</span><span>HYGEA</span>
+        <span>HOTEL SAN FERNANDO PLAZA</span><span>AJUOS</span><span>DISARTE</span>
+        <span>GRUPO FAMILIA</span><span>FUNTIONAL FIT</span><span>ALTERED</span>
+        <span>AGRALYA JOYERÍA</span><span>MITI.CO</span><span>ANTÍDOTO CREATIVO</span>
+        <span>SOLE</span><span>LATIN LOVER</span><span>CORBETA</span>
+      </div>
+
+      <h2 class="clients__h reveal" style="margin-top:3rem">POR QUÉ NOS ELIGEN</h2>
+      <div class="trust">
+        <div class="trust__row reveal"><span class="trust__n accent">17+</span><span>Marcas y proyectos entregados desde el estudio.</span></div>
+        <div class="trust__row reveal reveal--delay-1"><span class="trust__n mag">06</span><span>Disciplinas creativas bajo un mismo techo.</span></div>
+        <div class="trust__row reveal reveal--delay-2"><span class="trust__n accent">100%</span><span>Identidades pensadas para funcionar en cualquier formato.</span></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .clients__h {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .chips span {
+    font-family: var(--pixel);
+    font-size: 1.1rem;
+    color: var(--acid);
+    border: 1px solid var(--acid);
+    padding: 3px 12px;
+    letter-spacing: 1px;
+  }
+  .trust {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .trust__row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--chrome);
+    font-size: 1rem;
+  }
+  .trust__n {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.8rem;
+  }
+  @media (max-width: 640px) {
+    .trust__row { grid-template-columns: 70px 1fr; }
+  }
+</style>

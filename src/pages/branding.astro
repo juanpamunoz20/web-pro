@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base title="BRANDING">
+  <section class="section">
+    <p class="eyebrow reveal">// 01 — BRANDING</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      BRANDING<br />E <span class="mag glitch glow-mag" data-text="IDENTIDAD">IDENTIDAD</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Sistemas de marca que no encajan en lo común. Logotipos, papelería,
+      empaques y packaging para marcas corporativas, comerciales y de producto.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="IDENTIDAD"
+    hue="mix"
+    items={[
+      { src: "/IMG/01_Branding/pagina_5.png", label: "FIGURATIVE" },
+      { src: "/IMG/01_Branding/pagina_6.png", label: "ACID CITY" },
+      { src: "/IMG/01_Branding/pagina_7.png", label: "NULL LABEL" },
+      { src: "/IMG/01_Branding/pagina_8.png", label: "VOID ID" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="LOGOFOLIO"
+    hue="acid"
+    items={[
+      { src: "/IMG/02_Logofolio/pagina_9.png", label: "CHROME GODS" },
+      { src: "/IMG/02_Logofolio/pagina_10.png", label: "NEON MARKS" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="PACKAGING"
+    hue="mag"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "CAFÉ YEMEY" },
+      { src: "/IMG/07_Producto_Render/pagina_29.png", label: "STAND-UP POUCH" },
+      { src: "/IMG/07_Producto_Render/pagina_33.png", label: "HOLO PACK" },
+    ]}
+  />
+</Base>

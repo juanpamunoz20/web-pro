@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base title="DISEÑO INDUSTRIAL">
+  <section class="section">
+    <p class="eyebrow reveal">// 03 — DISEÑO INDUSTRIAL</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      DISEÑO<br /><span class="mag glitch glow-mag" data-text="INDUSTRIAL">INDUSTRIAL</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Producto, modelado 3D y render. Desde mobiliario urbano hasta armas
+      futuristas y conceptos de interfaz — ingeniería en diseño industrial
+      aplicada a lo que se puede fabricar.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="PRODUCTO / 3D"
+    hue="mix"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "PACK 3D" },
+      { src: "/IMG/07_Producto_Render/pagina_30.png", label: "RENDER B" },
+      { src: "/IMG/07_Producto_Render/pagina_31.png", label: "VOID BANK" },
+      { src: "/IMG/07_Producto_Render/pagina_33.png", label: "HOLO PACK" },
+      { src: "/IMG/07_Producto_Render/pagina_34.png", label: "GLASS ID" },
+      { src: "/IMG/07_Producto_Render/pagina_36.png", label: "RENDER X" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="INTERFAZ"
+    hue="acid"
+    items={[
+      { src: "/IMG/05_SocialMedia/pagina_19.png", label: "WALKMAN APP" },
+      { src: "/IMG/05_SocialMedia/pagina_20.png", label: "UI KIT" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="CONCEPTO 3D"
+    hue="mag"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_37.png", label: "RAYGUN" },
+      { src: "/IMG/07_Producto_Render/pagina_35.png", label: "NEON TOY" },
+      { src: "/IMG/07_Producto_Render/pagina_32.png", label: "CHROME CAN" },
+    ]}
+  />
+</Base>

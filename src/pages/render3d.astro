@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+---
+
+<Base
+  title="RENDERIZADO 3D"
+  description="Renderizado 3D, modelado y visualización de producto con Blender y Rhino. Stands, empaques y conceptos en alta fidelidad. NEON::VOID."
+>
+  <section class="section">
+    <p class="eyebrow reveal">// SERVICIOS — RENDERIZADO 3D</p>
+    <h1 class="h-display glow-acid reveal reveal--delay-1" style="font-size:clamp(2.4rem,9vw,6.5rem)" data-scramble>
+      RENDER<br /><span class="mag glitch glow-mag" data-text="3D">3D</span>
+    </h1>
+    <p class="lead reveal reveal--delay-2" style="margin-top:1rem">
+      Modelado y render de producto en alta fidelidad. Stands, empaques,
+      conceptos e interfaces visualizadas con acabados metálicos y ambientación.
+    </p>
+  </section>
+
+  <ServiceSection
+    cat="PRODUCTO 3D"
+    hue="mix"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "PACK 3D" },
+      { src: "/IMG/07_Producto_Render/pagina_29.png", label: "RENDER A" },
+      { src: "/IMG/07_Producto_Render/pagina_30.png", label: "RENDER B" },
+      { src: "/IMG/07_Producto_Render/pagina_31.png", label: "VOID BANK" },
+      { src: "/IMG/07_Producto_Render/pagina_33.png", label: "HOLO PACK" },
+      { src: "/IMG/07_Producto_Render/pagina_34.png", label: "GLASS ID" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="STANDS 3D"
+    hue="mag"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_32.png", label: "MANNTA" },
+      { src: "/IMG/07_Producto_Render/pagina_35.png", label: "LATIN LOVER" },
+      { src: "/IMG/07_Producto_Render/pagina_36.png", label: "RENDER X" },
+      { src: "/IMG/07_Producto_Render/pagina_37.png", label: "FUTURE GOODS" },
+    ]}
+  />
+
+  <ServiceSection
+    cat="CONCEPTO 3D"
+    hue="acid"
+    items={[
+      { src: "/IMG/07_Producto_Render/pagina_28.png", label: "CHROME CAN" },
+      { src: "/IMG/04_Ilustracion/pagina_17.png", label: "ACID BLOOM" },
+      { src: "/IMG/05_SocialMedia/pagina_19.png", label: "WALKMAN" },
+    ]}
+  />
+</Base>

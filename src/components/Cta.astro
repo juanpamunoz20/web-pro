@@ -1,0 +1,51 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: "acid" | "mag";
+  icon?: string;
+}
+const { href, label, variant = "acid", icon = "▸" } = Astro.props;
+---
+
+<a href={href} class={`cta cta--${variant}`} data-link data-magnetic>
+  <span>{label}</span>
+  <span class="cta__icon" aria-hidden="true">{icon}</span>
+</a>
+
+<style>
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--pixel);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--acid);
+    color: var(--acid);
+    background: transparent;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cta__icon {
+    transition: transform 0.2s ease;
+  }
+  .cta:hover {
+    background: var(--acid);
+    color: var(--void);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--magenta);
+  }
+  .cta:hover .cta__icon {
+    transform: translateX(4px);
+  }
+  .cta--mag {
+    border-color: var(--magenta);
+    color: var(--magenta);
+  }
+  .cta--mag:hover {
+    background: var(--magenta);
+    color: var(--void);
+    box-shadow: 4px 4px 0 var(--acid);
+  }
+</style>
